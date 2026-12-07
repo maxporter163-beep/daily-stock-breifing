@@ -13,3 +13,4 @@ EBO.NZ      # EBOS Group
 NPF.NZ      # Smartshares NZ Property ETF
 RKLB        # Rocket Lab (Nasdaq)
 ETPMAG.AX   # Global X Physical Silver (ASX)
+IFT.NZ      # Infratil Ltd
