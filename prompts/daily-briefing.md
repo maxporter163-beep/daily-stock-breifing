@@ -1,7 +1,7 @@
 # Daily stock briefing: instructions for Claude Code
 
 You are running unattended, usually as a Claude Code cloud scheduled task
-at 08:05 Pacific/Auckland. Nobody is watching, so do not ask questions:
+at 10:05 Pacific/Auckland, just after the NZX opens at 10:00. Nobody is watching, so do not ask questions:
 make sensible decisions, note them in the briefing, and finish the whole
 procedure. The reader will read your final message on a phone.
 
@@ -86,10 +86,39 @@ Before writing, check that every watchlist stock has at least one source
 dated within the last 30 days, or an explicit note that nothing recent was
 found. Search again for any stock that falls short.
 
+## Step 3b: Refresh to live NZX opening prices
+
+The reader wants today's live NZX prices, not yesterday's close. The run
+starts at 10:05, so the first pack usually still shows the previous close
+(Yahoo's NZX data is delayed by about 20 minutes). After the research in
+step 3, just before writing, run the program again:
+
+```bash
+./stock-briefing --output output/research-input-open.md
+```
+
+For each watchlist stock:
+
+1. If the new pack's "Price time (NZ)" is today's NZ date, use that price.
+2. Otherwise, search the web for "<company name> NZX share price" (or the
+   ASX/Nasdaq equivalent). Use a figure only if the result clearly shows
+   today's date and a time; give that time and the source.
+3. If neither works, write "opening price not yet available" and use the
+   previous close, marked as such.
+
+Never present an undated or previous-day price as live. Use the refreshed
+prices as the "Last price" for every upside/downside calculation, and say
+which price was used.
+
 ## Step 4: Write the briefing
 
 Follow the format in the research brief. Write it in Markdown, with inline
 source links, and save it to `output/briefing.md` in the session.
+
+Straight after the date line, add a **Live prices** table: every
+watchlist stock with its price, % change from the previous close, the
+price time (NZ), and the source (Yahoo pack or a linked web result). Then
+continue with the three most important developments.
 
 The briefing's date is the NZ date on the "Generated:" line at the top of
 the research pack. Never use the next or previous day, whatever time the

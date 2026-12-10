@@ -162,8 +162,8 @@ settings** > **Cloud environment** > settings icon. Then:
 ### 2. The task itself
 
 - **Repository:** this repository.
-- **Schedule:** custom cron `CRON_TZ=Pacific/Auckland 5 8 * * *`. That is
-  08:05 NZ time and follows daylight saving. Runs set exactly on the hour
+- **Schedule:** custom cron `CRON_TZ=Pacific/Auckland 5 10 * * *`. That is
+  10:05 NZ time, just after the NZX opens, and follows daylight saving. Runs set exactly on the hour
   can start a few minutes late. After saving, check that the dialog shows
   Auckland time.
 - **Prompt:**
