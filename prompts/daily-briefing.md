@@ -125,7 +125,68 @@ the research pack. Never use the next or previous day, whatever time the
 run happens.
 
 Do not commit or push anything to git. The briefing is delivered through
-the session's final message, not the repository.
+the session's final message and the visual page (step 4b), not the
+repository.
+
+## Step 4b: Build and publish the visual briefing page
+
+The reader's main view is a newspaper-style page with colour and charts,
+built from `templates/briefing.html`. You do not write HTML: you write the
+content as JSON and a script builds the page.
+
+1. Write `output/briefing.json` with the same facts as `output/briefing.md`.
+   Copy the structure of `examples/briefing.example.json` exactly: same keys,
+   same field types. Notes on the fields:
+   - `meta.date_iso` is the briefing's NZ date (YYYY-MM-DD). `meta.tab` is
+     "Markets · <Weekday> <D Month YYYY>". `meta.headline` states the day's
+     main finding in one sentence of about 12–18 words, like a newspaper
+     headline. `meta.dek` gives two or three plain sentences of context.
+     `meta.price_note` says when the prices were taken and their source.
+   - `overrides` holds `{"^NZ50": <NZX 50 price used today>}`.
+   - `figs`: six or seven key figures (NZX 50, S&P 500, Nasdaq, NZD/USD,
+     OCR, plus whatever moved most). `dir` is -1 for a fall, 1 for a rise
+     and 0 for flat.
+   - `board.heading` and every other `heading` state that section's
+     finding, checked against the data. Don't use generic titles.
+   - `stories`: exactly the three top developments. `symbol` is the Yahoo
+     symbol whose three-month chart best illustrates the story. `fmt` is the
+     number of decimals on its axis. `mark` is an optional
+     `{"date","label"}` that marks the day of the event.
+   - `market.multiples`: keep the six symbols from the example unless one
+     is irrelevant. `market.notes` holds three to five short HTML bullets.
+   - `upside.rows`: one row per stock with a consensus or broker target,
+     using the same % upside and price as the briefing. `stale` is true when
+     the target is undated or more than four weeks old. Leave ETFs out.
+   - `stocks`: every watchlist stock, in watchlist order. `symbol` is the
+     Yahoo symbol to chart. If a stock's own price is unavailable, chart a
+     proxy and explain it in `proxy_note`. `price` and `day_pct` are the live
+     values from step 3b; `low52`/`high52` come from the pack. `news`,
+     `analysts`, `watch` and `takeaway` are short HTML strings, with
+     `<a href>` source links in `news` and `analysts`. Each stays under
+     about 60 words.
+   - `discovery`: the five research candidates. `footer`: the run's
+     caveats in plain sentences.
+   Only `stories[].html`, `market.notes`, and the stock `news`, `analysts`,
+   `watch` and `takeaway` fields may contain HTML (`<b>`, `<a href>`). Every
+   other field is plain text.
+2. Build and check the page:
+
+   ```bash
+   python3 scripts/build_page.py output/briefing.json output/briefing.html
+   node scripts/check_page.js output/briefing.html
+   ```
+
+   The check must print `errors=none overflow=none` at both widths. If it
+   doesn't, fix the JSON (usually an over-long word or a bad value) and
+   rebuild. Fix it once; don't loop.
+3. Publish the page with the `Artifact` tool to the existing briefing
+   page, so the link stays the same every day:
+   `https://claude.ai/artifact/QkTCWHrDCvTUQiiKgdhNmn`.
+   First call `Artifact` with `action: "read"` and that `url`, then publish
+   with `file_path: output/briefing.html` and the same `url`. If that
+   publish is refused, or the `Artifact` tool is not available, publish
+   `output/briefing.html` as a new artifact and give that link instead.
+   Note the problem in the run notes.
 
 ## Step 5: Notify
 
@@ -134,6 +195,7 @@ Send a push notification to the Claude mobile app with the
 
 - First line: `Stock briefing ready - <NZ date>`
 - Then the single most important development, in under 150 characters.
+- End with the briefing page link.
 
 If the build failed, the notification should say
 `Stock briefing FAILED - <short reason>`.
@@ -144,11 +206,14 @@ message.
 
 ## Step 6: Final message
 
-End the session by printing the complete briefing as your final message,
-so it can be read directly in the Claude app. After it, add a short "Run
-notes" list:
+End the session with a final message. Start it with the link to the visual
+briefing page on its own line, then print the complete markdown briefing
+so it can also be read directly in the Claude app. After it, add a short
+"Run notes" list:
 
 - quote coverage (from the pack header);
 - roughly how many searches and page fetches you ran;
 - any stock where recent information could not be found;
-- whether the push notification was sent.
+- whether the push notification was sent;
+- whether the visual page was built, checked and published to the usual
+  link.

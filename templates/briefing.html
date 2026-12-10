@@ -1,0 +1,244 @@
+<title>Daily stock briefing</title>
+<meta name="claude:search" content="A newspaper-style morning stock briefing for a New Zealand-focused watchlist. It leads with the day's main market story, then charts of every holding's one-month move, market small multiples, analyst upside and a card per stock with a three-month price line and 52-week range. Reads like the markets page of a financial weekly.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a financial newspaper's markets page, read on a phone at 10am
+   IDEA the front of a weekly's markets section: red tab, serif headline, ruled panels
+   PICTURE diverging bar board of the 11 holdings' one-month moves, with today's change beside each
+   COLOUR white ground, ink #121212, red #c8102e for falls and the tab, blue #1f6fa8 for gains, pale slate panels
+   TYPE Source Serif 4 display + Inter text
+   LAYOUT laptop: headline + key figures across, bar board full width, three stories in columns; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#5a6670,#9fb0ba);--rule:light-dark(#d5dde2,#2a3a44);--panel:light-dark(#e9f0f3,#17242b);--dn:light-dark(#c8102e,#ff5c50);--up:light-dark(#1f6fa8,#4a9fe0);--tab:#e3120b;--grid:light-dark(#e6ecef,#22313a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit;text-decoration-color:var(--mute);text-underline-offset:2px}
+a:hover{color:var(--up)}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.panel{background:var(--panel)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:30ch}
+h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:6px}
+h3{font-size:21px}
+p{margin:.5em 0}
+.tab{display:inline-block;background:var(--tab);color:#fff;font-weight:600;font-size:14px;padding:4px 10px;margin-bottom:14px}
+.dek{font-size:18px;color:var(--mute);max-width:62ch;margin-top:12px}
+.date{font-size:14px;color:var(--mute);margin-top:10px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));border-top:2px solid var(--ink);margin-top:24px}
+.fig1{padding:12px 14px 10px 0;border-bottom:1px solid var(--rule)}
+.fig1 b{display:block;font:600 24px/1.1 "Source Serif 4",serif;white-space:nowrap}
+.fig1 span{font-size:14px;color:var(--mute)}
+.dn{color:var(--dn)}.up{color:var(--up)}
+.nw{white-space:nowrap}
+.sec{border-top:2px solid var(--ink);padding-top:14px}
+.lede{color:var(--mute);font-size:15px;margin-bottom:16px;max-width:70ch}
+/* board */
+.board{display:grid;grid-template-columns:auto auto auto 1fr;column-gap:16px;font-size:15px}
+.board .h{font-size:13px;color:var(--mute);padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.board .c{padding:7px 0;border-bottom:1px solid var(--rule);display:flex;align-items:center}
+.board .t b{font-weight:600}.mp{display:none}.board .t small{color:var(--mute);margin-left:6px;font-size:13px}
+.num{font-variant-numeric:tabular-nums;justify-content:flex-end;white-space:nowrap}
+.bar{position:relative;height:22px;width:100%}
+.bar i{position:absolute;top:3px;height:16px;border-radius:0 4px 4px 0}
+.bar i.neg{border-radius:4px 0 0 4px}
+.bar em{position:absolute;top:1px;font-style:normal;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .zero{position:absolute;top:-7px;bottom:-7px;width:1px;background:var(--ink)}
+.chip{font-size:14px;font-weight:600}
+/* stories */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.story{border-top:1px solid var(--rule);padding-top:12px}
+.story p{font-size:15px}
+.src{font-size:13px;color:var(--mute)}
+.chart{position:relative;height:150px;margin:8px 0}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:12px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.panel svg text{stroke:var(--panel)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 8px;border-radius:4px;white-space:nowrap;transform:translate(-50%,-115%);z-index:2}
+/* multiples */
+.multi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px}
+.mult h4{margin:0;font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.mult .chart{height:110px}
+.notes{columns:2;column-gap:28px;font-size:15px;margin-top:22px}
+.notes li{break-inside:avoid;margin-bottom:6px}
+/* upside */
+.ups{display:grid;grid-template-columns:auto 1fr auto;column-gap:14px;font-size:15px;max-width:900px}
+.ups .c{padding:8px 0;border-bottom:1px solid var(--rule);display:flex;align-items:center}
+.ups .bar i{background:var(--up)}
+.ups .bar i.neg{background:var(--dn)}
+.stale{font-size:12px;color:var(--mute);border:1px solid var(--rule);padding:0 5px;border-radius:3px;margin-left:6px}
+/* stock cards */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{border-top:2px solid var(--ink);padding-top:12px}
+.card header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card header small{display:block;font-size:13px;color:var(--mute);font-family:Inter,sans-serif;font-weight:400;letter-spacing:0;margin-top:3px}
+.px{text-align:right;font-variant-numeric:tabular-nums}
+.px b{font:600 22px "Source Serif 4",serif;white-space:nowrap}
+.px span{display:block;font-size:14px}
+.card .chart{height:120px}
+.rng{position:relative;height:8px;background:var(--grid);border-radius:4px;margin:20px 0 22px}
+.rng i{position:absolute;top:-4px;width:4px;height:16px;background:var(--ink);border-radius:2px;margin-left:-2px}
+.rng span{position:absolute;top:12px;font-size:12px;color:var(--mute);white-space:nowrap}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+.card dt{font-weight:600}
+.card dd{margin:0}
+.verdict{background:var(--panel);padding:8px 12px;font-size:15px;margin-top:10px}
+/* discovery */
+.disc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.disc article{border-top:2px solid var(--up);padding-top:10px;font-size:15px}
+.disc .big{font:600 22px "Source Serif 4",serif;white-space:nowrap}
+.foot{font-size:14px;color:var(--mute)}
+.foot ul{padding-left:18px}
+@media(max-width:1000px){.disc{grid-template-columns:repeat(2,minmax(0,1fr))}.multi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.three,.cards{grid-template-columns:minmax(0,1fr)}.notes{columns:1}.three{gap:22px}}
+@media(max-width:600px){.disc{grid-template-columns:minmax(0,1fr)}.board{column-gap:10px;font-size:14px;grid-template-columns:auto auto 1fr}.board .t small,.board .pc{display:none}.board .t{flex-direction:column;align-items:flex-start}.mp{display:block;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.multi{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 16px}.mult .chart{height:90px}}
+</style>
+<section class="band">
+ <div class="wrap">
+  <span class="tab" id="tab"></span>
+  <h1 id="headline"></h1>
+  <p class="dek" id="dek"></p>
+  <p class="date" id="pnote"></p>
+  <div class="figs" id="figs"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap sec">
+  <h2 id="board-h"></h2>
+  <p class="lede" id="board-l"></p>
+  <div class="board" id="board"></div>
+ </div>
+</section>
+
+<section class="band panel">
+ <div class="wrap">
+  <h2 style="margin-bottom:18px">Three things that matter today</h2>
+  <div class="three" id="stories"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap sec">
+  <h2 id="market-h"></h2>
+  <p class="lede">Three months of daily closes. Each chart has its own scale, and the figure beside each name is the three-month change.</p>
+  <div class="multi" id="multi"></div>
+  <ul class="notes" id="notes"></ul>
+ </div>
+</section>
+
+<section class="band panel" id="ups-band">
+ <div class="wrap">
+  <h2 id="ups-h"></h2>
+  <p class="lede" id="ups-l"></p>
+  <div class="ups" id="ups"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2 style="margin-bottom:18px">Stock by stock</h2>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<section class="band panel">
+ <div class="wrap">
+  <h2>Five stocks worth a look</h2>
+  <p class="lede">These are ideas to research, not buy recommendations. None of them is on the watchlist.</p>
+  <div class="disc" id="disc"></div>
+ </div>
+</section>
+
+<section class="band foot">
+ <div class="wrap">
+  <p><b>This is research, not personal financial advice.</b></p>
+  <p>How this was put together:</p>
+  <ul id="foot"></ul>
+ </div>
+</section>
+
+<script>
+{
+const B=/*BRIEFING_DATA*/null;
+const H=/*HISTORY_DATA*/{};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=(a,b)=>(b/a-1)*100;
+const sg=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1)+"%";
+const cl=v=>v>0.05?"up":v<-0.05?"dn":"";
+const has=k=>H[k]&&H[k].length>1;
+const at=(k,back)=>{const a=H[k];const d=new Date(a[a.length-1][0]+"T12:00");d.setDate(d.getDate()-back);const iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");let r=a[0];for(const x of a){if(x[0]<=iso)r=x}return r[1]};
+const m1=k=>has(k)?pct(at(k,30),H[k][H[k].length-1][1]):null;
+const m3=k=>has(k)?pct(H[k][0][1],H[k][H[k].length-1][1]):null;
+const pf=v=>v==null?"n/a":v<2?v.toFixed(3):v.toFixed(2);
+
+const M=B.meta;
+document.title="Daily stock briefing";
+$("tab").textContent=M.tab;$("headline").textContent=M.headline;$("dek").textContent=M.dek;$("pnote").textContent=M.price_note;
+$("figs").innerHTML=B.figs.map(f=>`<div class="fig1"><span>${esc(f.label)}</span><b>${esc(f.value)}</b><span class="${f.dir<0?"dn":f.dir>0?"up":""}">${esc(f.change)}</span></div>`).join("");
+
+$("board-h").textContent=B.board.heading;$("board-l").textContent=B.board.lede;
+const rows=B.stocks.map(s=>({...s,m:m1(s.symbol)})).filter(r=>r.m!=null).sort((a,b)=>b.m-a.m);
+const lo=Math.min(0,...rows.map(r=>r.m)),hi=Math.max(0,...rows.map(r=>r.m));
+const pd=(hi-lo)*.2||1,span=hi-lo+2*pd,z=(pd-lo)/span*100;
+$("board").innerHTML=`<div class="h">Holding</div><div class="h pc" style="text-align:right">Price</div><div class="h" style="text-align:right">Today</div><div class="h">Past month</div>`+rows.map(r=>{
+ const w=Math.abs(r.m)/span*100,neg=r.m<0,left=neg?z-w:z;const inside=neg?left<22:z+w>78;
+ const lab=inside?(neg?`<em style="left:${left+1}%;color:#fff">${sg(r.m)}</em>`:`<em style="right:${100-z-w+1}%;color:#fff">${sg(r.m)}</em>`):(neg?`<em style="right:${100-left+1}%">${sg(r.m)}</em>`:`<em style="left:${z+w+1}%">${sg(r.m)}</em>`);
+ const px=esc(r.ccy)+pf(r.price);
+ return `<div class="c t"><b>${esc(r.ticker)}</b><small>${esc(r.name)}${r.proxy_note?" (proxy)":""}</small><span class="mp">${px}</span></div><div class="c num pc">${px}</div><div class="c num chip ${cl(r.day_pct)}">${r.day_pct==null?"n/a":sg(r.day_pct)}</div><div class="c"><div class="bar"><span class="zero" style="left:${z}%"></span><i class="${neg?"neg":""}" style="left:${left}%;width:${w}%;background:var(--${neg?"dn":"up"})"></i>${lab}</div></div>`}).join("");
+
+function line(el,k,fmt,mark){
+ const a=H[k];if(!a||a.length<2){el.innerHTML='<p class="src">Price history not available.</p>';return}
+ const tip=document.createElement("div");tip.className="tip";tip.hidden=true;el.appendChild(tip);
+ const sv=document.createElementNS("http://www.w3.org/2000/svg","svg");el.appendChild(sv);
+ const f=v=>v.toLocaleString("en-NZ",{maximumFractionDigits:+fmt,minimumFractionDigits:+fmt});
+ const draw=()=>{const W=el.clientWidth,Hh=el.clientHeight,ml=4,mr=46,mt=10,mb=20;
+  const ys=a.map(p=>p[1]);let y0=Math.min(...ys),y1=Math.max(...ys);const pad=(y1-y0)*.08||1;y0-=pad;y1+=pad;
+  const X=i=>ml+i/(a.length-1)*(W-ml-mr),Y=v=>mt+(1-(v-y0)/(y1-y0))*(Hh-mt-mb);
+  const col=ys[ys.length-1]>=ys[0]?"var(--up)":"var(--dn)";let g="";
+  [y0+pad,y1-pad].forEach(v=>{g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${W-mr+6}" y="${Y(v)+4}">${f(v)}</text>`});
+  const months=[];a.forEach((p,i)=>{const m=p[0].slice(0,7);if(!months.find(x=>x[0]===m))months.push([m,i])});
+  months.slice(1).forEach(([m,i])=>{g+=`<text x="${X(i)}" y="${Hh-4}" text-anchor="middle">${new Date(m+"-15T12:00").toLocaleString("en-NZ",{month:"short"})}</text>`});
+  if(mark){const i=a.findIndex(p=>p[0]>=mark.date);if(i>=0)g+=`<line x1="${X(i)}" x2="${X(i)}" y1="${mt}" y2="${Hh-mb}" stroke="var(--mute)" stroke-dasharray="3 3"/><text x="${X(i)-6}" y="${mt+10}" text-anchor="end">${esc(mark.label)}</text>`}
+  g+=`<path d="${a.map((p,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(p[1]).toFixed(1)).join("")}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>`;
+  const li=a.length-1;g+=`<circle cx="${X(li)}" cy="${Y(ys[li])}" r="4" fill="${col}" stroke="var(--bg)" stroke-width="2"/>`;
+  g+=`<line class="xh" x1="0" x2="0" y1="${mt}" y2="${Hh-mb}" stroke="var(--ink)" visibility="hidden"/><rect width="${W}" height="${Hh}" fill="transparent"/>`;
+  sv.innerHTML=g;const xl=sv.querySelector(".xh");
+  sv.onpointermove=e=>{const r=sv.getBoundingClientRect();const i=Math.max(0,Math.min(li,Math.round((e.clientX-r.left-ml)/(W-ml-mr)*li)));xl.setAttribute("x1",X(i));xl.setAttribute("x2",X(i));xl.setAttribute("visibility","visible");tip.hidden=false;tip.style.left=X(i)+"px";tip.style.top=Y(a[i][1])+"px";tip.textContent=new Date(a[i][0]+"T12:00").toLocaleDateString("en-NZ",{day:"numeric",month:"short"})+" · "+f(a[i][1])};
+  sv.onpointerleave=()=>{tip.hidden=true;xl.setAttribute("visibility","hidden")};
+ };
+ const ro=new ResizeObserver(draw);ro.observe(el);
+}
+const chart=(k,fmt,mark)=>`<div class="chart" data-s="${esc(k)}" data-fmt="${fmt}"${mark?` data-md="${esc(mark.date)}" data-ml="${esc(mark.label)}"`:""}></div>`;
+
+$("stories").innerHTML=B.stories.map(s=>`<article class="story"><h3>${esc(s.title)}</h3>${chart(s.symbol,s.fmt??2,s.mark)}<p>${s.html}</p><p class="src">${(s.sources||[]).map(x=>`<a href="${esc(x[1])}">${esc(x[0])}</a>`).join(" · ")}</p></article>`).join("");
+
+$("market-h").textContent=B.market.heading;
+$("multi").innerHTML=B.market.multiples.map(m=>{const v=m3(m.symbol);return `<div class="mult"><h4><span>${esc(m.label)}</span><span class="${v==null?"":cl(v)}">${v==null?"":sg(v)}</span></h4>${chart(m.symbol,m.fmt)}</div>`}).join("");
+$("notes").innerHTML=B.market.notes.map(n=>`<li>${n}</li>`).join("");
+
+const U=B.upside;
+if(!U||!U.rows||!U.rows.length){$("ups-band").hidden=true}else{
+ $("ups-h").textContent=U.heading;$("ups-l").textContent=U.lede;
+ const mn=Math.abs(Math.min(0,...U.rows.map(u=>u.pct))),us=Math.max(...U.rows.map(u=>Math.abs(u.pct)))+mn,uz=mn/us*100;
+ $("ups").innerHTML=U.rows.slice().sort((a,b)=>b.pct-a.pct).map(u=>{const w=Math.abs(u.pct)/us*100,neg=u.pct<0;return `<div class="c"><b>${esc(u.ticker)}</b></div><div class="c"><div style="width:100%"><div class="bar"><span class="zero" style="left:${uz}%"></span><i class="${neg?"neg":""}" style="left:${neg?uz-w:uz}%;width:${w}%"></i></div><div class="src">${esc(u.basis)}${u.stale?'<span class="stale">undated or old</span>':""}</div></div></div><div class="c num chip ${cl(u.pct)}">${sg(u.pct)}</div>`}).join("");
+}
+
+$("cards").innerHTML=B.stocks.map(s=>{
+ const ok=s.low52!=null&&s.high52!=null&&s.price!=null;const pos=ok?(s.price-s.low52)/(s.high52-s.low52)*100:0;
+ return `<article class="card"><header><h3>${esc(s.ticker)}<small>${esc(s.name)}${s.etf?" · ETF":""}</small></h3><div class="px"><b>${esc(s.ccy)}${pf(s.price)}</b><span class="${cl(s.day_pct)}">${s.day_pct==null?"":sg(s.day_pct)+" today"}</span></div></header>
+ ${chart(s.symbol,s.price!=null&&s.price<2?3:2)}
+ ${ok?`<div class="rng" title="52-week range"><i style="left:${Math.max(0,Math.min(100,pos))}%"></i><span style="left:0">52-wk low ${pf(s.low52)}</span><span style="right:0">high ${pf(s.high52)}</span></div>`:""}
+ ${s.proxy_note?`<p class="src">${esc(s.proxy_note)}</p>`:""}
+ <dl><dt>News</dt><dd>${s.news}</dd><dt>${s.etf?"Drivers":"Analysts"}</dt><dd>${s.analysts}</dd><dt>Watch</dt><dd>${s.watch}</dd></dl>
+ <div class="verdict">${s.takeaway}</div></article>`}).join("");
+
+$("disc").innerHTML=B.discovery.map(d=>`<article><h3>${esc(d.name)}</h3><div class="src">${esc(d.code)}</div><div class="big">${esc(d.price)}</div><div class="src" style="margin-bottom:6px">${esc(d.move)}</div><p>${esc(d.why)}</p><p><b>Risks:</b> ${esc(d.risks)}</p>${d.source?`<p class="src"><a href="${esc(d.source)}">Source</a></p>`:""}</article>`).join("");
+$("foot").innerHTML=B.footer.map(f=>`<li>${esc(f)}</li>`).join("");
+
+document.querySelectorAll(".chart[data-s]").forEach(el=>line(el,el.dataset.s,el.dataset.fmt||"2",el.dataset.md?{date:el.dataset.md,label:el.dataset.ml}:null));
+}
+</script>

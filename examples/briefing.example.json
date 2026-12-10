@@ -1,0 +1,446 @@
+{
+ "meta": {
+  "date_iso": "2026-12-11",
+  "tab": "Markets · Friday 11 December 2026",
+  "headline": "Two rate rises and hot inflation knock growth stocks; Santana rides its gold approval",
+  "dek": "The Fed and the RBNZ both raised rates on 9 December. US stocks then fell about 3% on 3.7% inflation, and the NZX 50 opened lower. Santana is the standout holding after its mine won draft approval.",
+  "price_note": "Prices at 10:23 NZDT from Yahoo Finance, about 20 minutes delayed. US prices are Thursday’s close."
+ },
+ "overrides": {
+  "^NZ50": 14037.35
+ },
+ "figs": [
+  {
+   "label": "NZX 50 at open",
+   "value": "14,037",
+   "change": "−0.59%",
+   "dir": -1
+  },
+  {
+   "label": "S&P 500",
+   "value": "7,047",
+   "change": "−2.91%",
+   "dir": -1
+  },
+  {
+   "label": "Nasdaq",
+   "value": "23,334",
+   "change": "−3.03%",
+   "dir": -1
+  },
+  {
+   "label": "NZD/USD",
+   "value": "0.5355",
+   "change": "−1.46%",
+   "dir": -1
+  },
+  {
+   "label": "OCR (RBNZ)",
+   "value": "3.00%",
+   "change": "+0.25 pt",
+   "dir": 1
+  },
+  {
+   "label": "Fed funds",
+   "value": "4.00–4.25%",
+   "change": "+0.25 pt",
+   "dir": 1
+  },
+  {
+   "label": "Silver US$/oz",
+   "value": "43.72",
+   "change": "−4.73%",
+   "dir": -1
+  }
+ ],
+ "board": {
+  "heading": "Santana and Mainfreight lead the month; Rocket Lab, silver and US growth lag",
+  "lede": "Each holding’s price at the open, today’s move, and its change over the past month. Bars run left for falls and right for gains. ETPMAG has no reliable price, so silver futures stand in for it."
+ },
+ "stories": [
+  {
+   "title": "Wall Street sells off on inflation and AI doubts",
+   "symbol": "^GSPC",
+   "fmt": 0,
+   "mark": null,
+   "html": "The S&P 500 fell 2.91% and the Nasdaq 3.03% on Thursday (US time). November inflation came in at 3.7%, a day after the Fed raised rates to 4.00–4.25%. Tech led the fall, which hit <b>IVW</b> and <b>RKLB</b>.",
+   "sources": [
+    [
+     "Bloomberg",
+     "https://bloomberg.com/news/articles/2026-12-10/us-stocks-slide-amid-ai-rate-hike-worries-wall-street-reacts"
+    ],
+    [
+     "CBS",
+     "https://www.cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes/"
+    ],
+    [
+     "fattail.ai",
+     "https://fattail.ai/fomc-december-2026-rate-decision/"
+    ]
+   ]
+  },
+  {
+   "title": "RBNZ lifts the OCR to 3% and signals more",
+   "symbol": "NZDUSD=X",
+   "fmt": 4,
+   "mark": null,
+   "html": "The Reserve Bank expects inflation of 4.3% this quarter and says further rises are likely. That weighs on yield stocks: <b>NPF</b> is near its 52-week low, and <b>MEL</b>, <b>MCY</b> and <b>IFT</b> all opened lower. The NZD is down 5% over the month.",
+   "sources": [
+    [
+     "1News",
+     "https://www.1news.co.nz/2026/12/09/further-increases-likely-as-reserve-bank-lifts-ocr-to-3/"
+    ],
+    [
+     "interest.co.nz",
+     "https://www.interest.co.nz/economy/141457/rbnz-delivers-pre-christmas-25-basis-point-hike-lifting-official-cash-rate-30"
+    ]
+   ]
+  },
+  {
+   "title": "Santana’s gold mine gets draft fast-track approval",
+   "symbol": "SMI.NZ",
+   "fmt": 3,
+   "mark": {
+    "date": "2026-12-04",
+    "label": "Draft approval"
+   },
+   "html": "The panel’s draft decision on Bendigo-Ophir landed on 4 December, and SMI is up about 70% over the month. Comments close 15 December, and the final decision is due about 20 January.",
+   "sources": [
+    [
+     "1News",
+     "https://1news.co.nz/2026/12/04/central-otago-gold-mine-secures-provisional-fast-track-approval/"
+    ],
+    [
+     "Market Index",
+     "https://www.marketindex.com.au/asx/smi/announcements/bendigo-ophir-project-receives-draft-development-approval-6A1358981"
+    ]
+   ]
+  }
+ ],
+ "market": {
+  "heading": "US stocks and metals have lost ground over the past month while the NZX held steady",
+  "multiples": [
+   {
+    "symbol": "^NZ50",
+    "label": "NZX 50",
+    "fmt": 0
+   },
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "fmt": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "fmt": 0
+   },
+   {
+    "symbol": "NZDUSD=X",
+    "label": "NZD/USD",
+    "fmt": 4
+   },
+   {
+    "symbol": "GC=F",
+    "label": "Gold US$/oz",
+    "fmt": 0
+   },
+   {
+    "symbol": "SI=F",
+    "label": "Silver US$/oz",
+    "fmt": 2
+   }
+  ],
+  "notes": [
+   "<b>NZX 50</b> closed at 14,120.57 on 10 December (−0.41%) and opened at 14,037 today. Chorus, Skellerup and Spark rose yesterday. Summerset (−3.4%), EBOS, a2 Milk and Mainfreight fell. Ryman is down 15.5% over the month.",
+   "<b>US:</b> about 95% of S&amp;P 500 stocks fell. Investors are worried about how AI spending is funded and about problems at Nvidia, and US Treasury yields are above 5%. Broadcom rose after beating estimates (<a href=\"https://investmentexecutive.com/news/research-and-markets/u-s-stock-markets-sp-tsx-composite-index-tumble\">Investment Executive</a>).",
+   "<b>Metals:</b> gold fell 2.3% and silver 4.7%, pushed down by rate rises, a strong US dollar and high real yields (<a href=\"https://www.kitco.com/opinion/2026-12-07/gold-and-silver-ease-ahead-feds-final-meeting-year\">Kitco</a>). WTI oil is US$81.41.",
+   "<b>Ahead:</b> US retail sales on 16 December, NZ GDP (date not confirmed, usually mid-December) and NZ inflation on 27 January."
+  ]
+ },
+ "upside": {
+  "heading": "Analysts see the most upside in Santana, Rocket Lab and Infratil",
+  "lede": "The gap between each stock’s consensus price target and its price this morning. Several targets are undated or months old, so they’re marked; treat them as a rough guide. The three ETFs have no analyst coverage.",
+  "rows": [
+   {
+    "ticker": "SMI",
+    "basis": "TipRanks average A$1.63, compared using A$0.87",
+    "pct": 87,
+    "stale": true
+   },
+   {
+    "ticker": "RKLB",
+    "basis": "Consensus US$90.62, 1 Dec",
+    "pct": 59.9,
+    "stale": false
+   },
+   {
+    "ticker": "EBO",
+    "basis": "S&P Global poll NZ$30.11, last updated May",
+    "pct": 36.2,
+    "stale": true
+   },
+   {
+    "ticker": "IFT",
+    "basis": "S&P Global poll NZ$17.45",
+    "pct": 32,
+    "stale": true
+   },
+   {
+    "ticker": "MFT",
+    "basis": "Stockopedia NZ$80.90",
+    "pct": 13.1,
+    "stale": true
+   },
+   {
+    "ticker": "MEL",
+    "basis": "S&P Global poll NZ$6.40",
+    "pct": 13.1,
+    "stale": true
+   },
+   {
+    "ticker": "MCY",
+    "basis": "Stockopedia NZ$7.25",
+    "pct": 4.9,
+    "stale": true
+   },
+   {
+    "ticker": "FPH",
+    "basis": "Morgan Stanley NZ$46.50, late Nov",
+    "pct": -3.7,
+    "stale": false
+   }
+  ]
+ },
+ "stocks": [
+  {
+   "symbol": "SMI.NZ",
+   "ticker": "SMI",
+   "name": "Santana Minerals",
+   "ccy": "NZ$",
+   "price": 1.06,
+   "day_pct": 2.9,
+   "low52": 0.47,
+   "high52": 1.395,
+   "etf": false,
+   "proxy_note": null,
+   "news": "The Bendigo-Ophir gold project won <a href=\"https://1news.co.nz/2026/12/04/central-otago-gold-mine-secures-provisional-fast-track-approval/\">draft fast-track approval</a> on 4 Dec. Two minor requests were declined, which Santana says don't affect the project.",
+   "analysts": "TipRanks: 4 Buy, 0 Hold, 0 Sell, average A$1.63 (undated). Shaw and Partners cut its target to A$1.60 from A$2.15 on 27 Nov (<a href=\"https://fnarena.com/stock-price-analysis/gold-silver/SMI\">FNArena</a>). Bell Potter: Speculative Buy, A$1.70.",
+   "watch": "Comments due 15 Dec · Santana's response 12 Jan · final decision about 20 Jan.",
+   "takeaway": "A big step forward on permits, but gold fell 2.3% overnight, the mine still needs funding, and the stock is very volatile after a 70% month."
+  },
+  {
+   "symbol": "FPH.NZ",
+   "ticker": "FPH",
+   "name": "Fisher & Paykel Healthcare",
+   "ccy": "NZ$",
+   "price": 48.3,
+   "day_pct": -1,
+   "low52": 32.16,
+   "high52": 50.98,
+   "etf": false,
+   "proxy_note": null,
+   "news": "<a href=\"https://www.tipranks.com/news/company-announcements/fisher-paykel-healthcare-lifts-profit-24-on-hospital-and-homecare-growth\">Half-year results on 26 Nov</a>: revenue NZ$1.25b (+15%), net profit NZ$291.4m (+37%), FY27 profit guidance raised to NZ$565–605m. Interim dividend of 26.0c paid 16 Dec.",
+   "analysts": "Investing.com: 4 Buy, 5 Hold, 3 Sell, \"Neutral\". Morgan Stanley raised its target to NZ$46.50 from NZ$41.20 in late Nov (<a href=\"https://fnarena.com/stock-price-analysis/medical-equipment-devices/FPH\">FNArena</a>).",
+   "watch": "An October cyber incident, which the company says is contained. No results due in the next four weeks.",
+   "takeaway": "Strong results, but the shares already trade above most analyst targets."
+  },
+  {
+   "symbol": "MCY.NZ",
+   "ticker": "MCY",
+   "name": "Mercury NZ",
+   "ccy": "NZ$",
+   "price": 6.91,
+   "day_pct": -1.9,
+   "low52": 6.08,
+   "high52": 7.16,
+   "etf": false,
+   "proxy_note": null,
+   "news": "S&P reaffirmed its BBB+/Stable credit rating (3 Dec). Construction is under way on the NZ$506m Puke Kapo Hau wind farm (10 Nov).",
+   "analysts": "Stockopedia: Hold, NZ$7.25 (undated). The number of Buy, Hold and Sell ratings and any recent broker changes: not found.",
+   "watch": "The monthly operating update · interim results 23 Feb 2027.",
+   "takeaway": "Hydro lakes are full, which helps, but higher interest rates make power stocks less valuable to investors."
+  },
+  {
+   "symbol": "IVW",
+   "ticker": "IVW",
+   "name": "iShares S&P 500 Growth ETF",
+   "ccy": "US$",
+   "price": 120.84,
+   "day_pct": -3.2,
+   "low52": 108.13,
+   "high52": 146.83,
+   "etf": true,
+   "proxy_note": null,
+   "news": "Down 10% over the month and 18% below its 52-week high. Big tech and AI stocks were sold hard after the Fed raised rates and November inflation came in at 3.7%.",
+   "analysts": "Analyst ratings don't apply to an ETF. Its main drivers are mega-cap tech earnings, sentiment towards AI and Nvidia, and the Fed, which now expects its rate to reach 4.6% by the end of 2027.",
+   "watch": "US retail sales on 16 Dec · whether US 10-year yields stay above 5%.",
+   "takeaway": "The weaker NZD has softened the fall for investors counting in NZ dollars."
+  },
+  {
+   "symbol": "MFT.NZ",
+   "ticker": "MFT",
+   "name": "Mainfreight",
+   "ccy": "NZ$",
+   "price": 71.53,
+   "day_pct": 0,
+   "low52": 53.11,
+   "high52": 75,
+   "etf": false,
+   "proxy_note": null,
+   "news": "<a href=\"https://www.rttnews.com/3713602/mainfreight-h1-profit-revenue-rise.aspx\">Half-year results on 12 Nov</a>: revenue NZ$3.12b (+19.8%), operating cash flow NZ$327.8m. An 85c dividend went ex on 10 Dec and is paid 18 Dec.",
+   "analysts": "Forsyth Barr upgraded to Outperform with a NZ$76 target on 12 Nov (<a href=\"https://www.marketscreener.com/quote/stock/MAINFREIGHT-LIMITED-6492059/\">MarketScreener</a>). Stockopedia consensus target: NZ$80.90.",
+   "watch": "Global trade volumes and costs. No results due in the next four weeks.",
+   "takeaway": "Business is picking up and the Americas are improving. Part of yesterday's 1.7% fall was the dividend coming off the price."
+  },
+  {
+   "symbol": "MEL.NZ",
+   "ticker": "MEL",
+   "name": "Meridian Energy",
+   "ccy": "NZ$",
+   "price": 5.66,
+   "day_pct": -1.4,
+   "low52": 5.16,
+   "high52": 6.03,
+   "etf": false,
+   "proxy_note": null,
+   "news": "Committed to build the 84MW Mt Munro wind farm (1–2 Dec), which it expects to earn NZ$35–40m a year (EBITDAF) at a 7.5% return. Hydro storage was 128% of average on 9 Nov.",
+   "analysts": "S&P Global poll: 5 analysts, \"Buy\", average NZ$6.40 (undated). Forsyth Barr upgraded to Neutral with a NZ$6.10 target (date not found).",
+   "watch": "The November operating report, due mid-December.",
+   "takeaway": "Strong hydro and new wind farms help; rising interest rates are the main headwind."
+  },
+  {
+   "symbol": "EBO.NZ",
+   "ticker": "EBO",
+   "name": "EBOS Group",
+   "ccy": "NZ$",
+   "price": 22.1,
+   "day_pct": -0.3,
+   "low52": 18.45,
+   "high52": 28.58,
+   "etf": false,
+   "proxy_note": null,
+   "news": "Nothing material in December, and no reason found for the 2.4% fall on 10 Dec. FY27 guidance for underlying earnings (EBITDA) is A$635–655m (annual meeting, 21 Oct).",
+   "analysts": "Investing.com: 6 Buy, 1 Hold, 1 Sell. The S&P Global poll average of NZ$30.11 was last updated in May. Citi rates it Buy but cut its target to NZ$22.00 on 23 Oct (unconfirmed).",
+   "watch": "Interim results in late February.",
+   "takeaway": "The shares are 22% below their high and analysts keep trimming targets."
+  },
+  {
+   "symbol": "NPF.NZ",
+   "ticker": "NPF",
+   "name": "Smartshares NZ Property ETF",
+   "ccy": "NZ$",
+   "price": 0.987,
+   "day_pct": -0.5,
+   "low52": 0.983,
+   "high52": 1.175,
+   "etf": true,
+   "proxy_note": null,
+   "news": "Just above its 52-week low. The OCR rise to 3.00%, with more signalled, weighs on the value of listed property. The NZ 10-year bond yield reached 5.11% in September; today's level wasn't found.",
+   "analysts": "Analyst ratings don't apply to an ETF. Its main driver is the expected path of NZ interest rates.",
+   "watch": "Bond yields after the RBNZ decision. No recent news was found for the property companies in the fund.",
+   "takeaway": "While interest rates are rising, property funds tend to be under pressure."
+  },
+  {
+   "symbol": "RKLB",
+   "ticker": "RKLB",
+   "name": "Rocket Lab",
+   "ccy": "US$",
+   "price": 56.67,
+   "day_pct": -2.4,
+   "low52": 42.12,
+   "high52": 151,
+   "etf": false,
+   "proxy_note": null,
+   "news": "NASA chose Rocket Lab to <a href=\"https://investors.rocketlabcorp.com/news-releases/news-release-details/nasa-selects-rocket-lab-build-launch-and-operate-gdc-spacecraft\">build and launch a Geospace Dynamics Constellation spacecraft</a>, worth up to US$36.8m (8 Dec). Q3 revenue about US$268m (+73%), with US$3.57b of work booked but not yet delivered. Neutron's first launch has slipped to 2027.",
+   "analysts": "Consensus on 1 Dec: 5 Strong Buy, 13 Buy, 4 Hold, 0 Sell, average target US$90.62 (<a href=\"https://247wallst.com/investing/2026/12/01/rocket-labs-3-57-billion-opportunity-could-make-2027-a-defining-year-for-investors/\">247wallst</a>). Yorkville started coverage at Outperform with a US$80 target on 7 Dec.",
+   "watch": "Neutron's timing and the sell-off in highly valued growth stocks.",
+   "takeaway": "Analysts are bullish, but the shares are 62% below their high."
+  },
+  {
+   "symbol": "SI=F",
+   "ticker": "ETPMAG",
+   "name": "Global X Physical Silver",
+   "ccy": "US$",
+   "price": 43.72,
+   "day_pct": -4.7,
+   "low52": null,
+   "high52": null,
+   "etf": true,
+   "proxy_note": "The chart shows silver futures, because ETPMAG’s own price isn’t available.",
+   "news": "Yahoo's ETPMAG price is out of date and no dated price was found online, so the chart shows silver futures instead: US$43.72, −14% over the month.",
+   "analysts": "Analyst ratings don't apply to an ETF. Its drivers are rate rises, US real yields above 5% and a strong US dollar. The weaker AUD partly offsets the fall for holders in Australian dollars.",
+   "watch": "Kitco names the November low of US$40.05 as the next support level.",
+   "takeaway": "The rate-rise cycle is the main pressure on silver."
+  },
+  {
+   "symbol": "IFT.NZ",
+   "ticker": "IFT",
+   "name": "Infratil",
+   "ccy": "NZ$",
+   "price": 13.22,
+   "day_pct": -0.6,
+   "low52": 10.52,
+   "high52": 16.14,
+   "etf": false,
+   "proxy_note": null,
+   "news": "<a href=\"https://www.nzx.com/announcements/483863\">Half-year results on 18 Nov</a>: earnings (EBITDAF) +28%; FY27 guidance raised to NZ$1.37–1.44b. Guidance for CDC (data centres) was raised and for Qscan (radiology) cut. Holders of the maturing IFT280 bonds can swap into new IFT390 bonds until today.",
+   "analysts": "S&P Global poll: 9 analysts, \"Strong Buy\", NZ$17.45 (may be stale). TipRanks: 7 Buy, 1 Hold. Jarden: Buy, NZ$18.59 (2 Nov). No target changes found since the results.",
+   "watch": "IFT390 bonds issued 15 Dec · 7.4c dividend paid 21 Dec.",
+   "takeaway": "Data-centre growth is strong, but the AI sell-off and rising rates are risks."
+  }
+ ],
+ "discovery": [
+  {
+   "name": "Serko",
+   "code": "NZX: SKO",
+   "price": "NZ$1.515",
+   "move": "+22% in a month",
+   "why": "Half-year income +17% with positive free cash flow, and guidance edged up. 3.0m room nights booked through Booking.com for Business.",
+   "risks": "Relies heavily on Booking.com; the shares have already risen sharply.",
+   "source": "https://kalkine.com.au/news/technology/serko-asxsko-shares-rally-1500-what-did-the-first-half-results-show"
+  },
+  {
+   "name": "Skellerup",
+   "code": "NZX: SKL",
+   "price": "NZ$8.43",
+   "move": "+10% in a month",
+   "why": "Record FY26 underlying profit of NZ$64.2m. Steady growth, with the shares near their highs.",
+   "risks": "Trades above the analyst targets that were found; tied to the dairy cycle.",
+   "source": "https://www.nzx.com/announcements/482156"
+  },
+  {
+   "name": "Chorus",
+   "code": "NZX: CNU",
+   "price": "NZ$8.74",
+   "move": "+8% in a month",
+   "why": "On 25 Nov the Commerce Commission settled how Chorus's allowed cost of capital will be set, switching to a market-based method.",
+   "risks": "Rising interest rates and competition from wireless broadband.",
+   "source": "https://www.nzx.com/announcements/484419"
+  },
+  {
+   "name": "Pacific Edge",
+   "code": "NZX: PEB",
+   "price": "NZ$0.295",
+   "move": "+11% in a month",
+   "why": "US Medicare coverage for its Cxbladder Triage test starts 20 Dec, with higher pricing from 1 Jan.",
+   "risks": "Test volumes are falling, it burns about NZ$2.2m a month, and it may need to raise money.",
+   "source": "https://www.nzx.com/announcements/484280"
+  },
+  {
+   "name": "Lodestone Energy",
+   "code": "NZX: LOD",
+   "price": "NZ$2.05",
+   "move": "9% below its NZ$2.25 IPO price",
+   "why": "Its half-year update showed its electricity trading margin more than tripled. A decision on a seventh solar farm is close.",
+   "risks": "Wholesale power prices and funding for new farms.",
+   "source": "https://www.nzx.com/announcements/484046"
+  }
+ ],
+ "footer": [
+  "Prices come from Yahoo Finance and are about 20 minutes delayed.",
+  "News and analyst figures come from about 95 web searches. This environment could only reach Yahoo, so source pages couldn’t be opened and checked directly. Treat those figures as unverified.",
+  "Nothing dated could be found for ETPMAG’s price.",
+  "Several consensus targets are stale: EBO, IFT, MCY and MEL."
+ ]
+}

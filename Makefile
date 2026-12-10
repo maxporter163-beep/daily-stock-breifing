@@ -54,8 +54,19 @@ test: $(TARGET)
 	 [ $$? -eq 1 ] || { echo "FAIL: missing watchlist should exit 1"; exit 1; }
 	@echo "PASS: offline research pack is well-formed"
 
+# Build the visual briefing page from output/briefing.json.
+page:
+	python3 scripts/build_page.py output/briefing.json output/briefing.html
+	node scripts/check_page.js output/briefing.html
+
+# Build the page from the bundled example (needs network for prices).
+page-example:
+	@mkdir -p output
+	python3 scripts/build_page.py examples/briefing.example.json output/briefing.html
+	node scripts/check_page.js output/briefing.html
+
 clean:
 	rm -f $(TARGET)
 	rm -rf output
 
-.PHONY: all check-deps run test clean
+.PHONY: all check-deps run test clean page page-example

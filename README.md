@@ -48,6 +48,10 @@ market data, and Claude Code does the research and writing.
 | `config/market.txt` | Indices, FX and commodities for the market overview |
 | `prompts/daily-briefing.md` | The procedure Claude Code follows each morning |
 | `scripts/cloud-setup.sh` | Installs the build dependencies on Ubuntu/Debian |
+| `templates/briefing.html` | Newspaper-style page template for the visual briefing (colour, charts) |
+| `scripts/build_page.py` | Builds `output/briefing.html` from `output/briefing.json` plus 3-month Yahoo price history |
+| `scripts/check_page.js` | Renders the page at phone and desktop widths and fails on script errors or overflow |
+| `examples/briefing.example.json` | A complete example of the page's content file (11 Dec 2026) |
 | `.github/workflows/daily-briefing.yml` | Build-and-test check on every push (no secrets) |
 
 ### Editing the watchlist
