@@ -125,7 +125,48 @@ the research pack. Never use the next or previous day, whatever time the
 run happens.
 
 Do not commit or push anything to git. The briefing is delivered through
-the session's final message, not the repository.
+the newspaper page (step 4b) and the session's final message, not the
+repository.
+
+## Step 4b: Update the newspaper page
+
+The reader wants the briefing as the newspaper-style "Daily stock
+briefing" page at https://claude.ai/artifact/QkTCWHrDCvTUQiiKgdhNmn.
+Update that same artifact every run. Never create a new one.
+
+1. Read it with the Artifact tool (`action: "read"`). Then Read every line
+   of the saved HTML file it names, and copy that file into your
+   scratchpad.
+2. Keep all of the CSS, HTML and script logic exactly as they are, and
+   replace only two lines:
+   - **`const H={...};`**: three months of daily closes, as
+     `{"SYMBOL":[["YYYY-MM-DD",close],...]}`. Cover every watchlist symbol
+     plus `^NZ50 ^GSPC ^IXIC NZDUSD=X GC=F SI=F`. Fetch each one with
+     curl from
+     `https://query1.finance.yahoo.com/v8/finance/chart/<SYMBOL>?range=3mo&interval=1d`,
+     URL-encoding `^` and `=`. Date each close by the exchange's local
+     date (timestamp + `meta.gmtoffset`), skip null or zero closes, and
+     keep one row per date (the last one). If a row clearly conflicts with
+     a reported close, use the reported close.
+   - **`const B={...};`**: today's content, in the same schema as the
+     existing page:
+     - `meta`, `figs`, `board`;
+     - three `stories`, each with a chart symbol;
+     - `market` multiples and notes;
+     - `upside` rows with `stale` flags;
+     - one `stocks` entry per watchlist stock, with price, day %, 52-week
+       range, news, analysts, watch and takeaway;
+     - five `discovery` entries and the `footer`.
+
+     Use the briefing's NZ date and the same prices as the Live prices
+     table. Write it in the page's plain newspaper voice, with inline
+     source links, and invent nothing.
+3. Publish the edited file to that URL with `url` set.
+4. Put the link on the first line of the final message and in the push
+   notification.
+
+If publishing fails, still deliver the briefing in the final message, and
+say that the page could not be updated.
 
 ## Step 5: Notify
 
