@@ -124,6 +124,17 @@ The briefing's date is the NZ date on the "Generated:" line at the top of
 the research pack. Never use the next or previous day, whatever time the
 run happens.
 
+Then build the newspaper edition from it:
+
+```bash
+./stock-briefing --newspaper output/briefing.md
+```
+
+This files the briefing as `editions/<NZ date>.md` and writes
+`output/newspaper.html`: a newspaper-style front page showing today's
+10:05 edition, with yesterday's edition below it when
+`editions/<yesterday>.md` exists.
+
 Do not commit or push anything to git. The briefing is delivered through
 the session's final message, not the repository.
 

@@ -53,6 +53,21 @@ test: $(TARGET)
 	@./$(TARGET) --stocks /nonexistent 2>/dev/null; \
 	 [ $$? -eq 1 ] || { echo "FAIL: missing watchlist should exit 1"; exit 1; }
 	@echo "PASS: offline research pack is well-formed"
+	@rm -rf output/test-editions
+	@mkdir -p output/test-editions
+	@printf '# Yesterday\n\nOld news.\n' > output/test-editions/2026-01-01.md
+	@printf '# Today\n\n- **bold** [link](https://example.com)\n  - nested\n\n| A | B |\n|---|---|\n| 1 | 2 |\n' \
+	   > output/test-briefing.md
+	@./$(TARGET) --newspaper output/test-briefing.md --date 2026-01-02 \
+	   --editions output/test-editions --html output/test-newspaper.html 2>/dev/null
+	@test -f output/test-editions/2026-01-02.md || \
+	   { echo "FAIL: today's edition not filed"; exit 1; }
+	@for want in "Today's edition: Friday  2 January 2026" "Old news." \
+	             "<strong>bold</strong>" "<td>1</td>" "<ul><li>nested"; do \
+	  grep -qF "$$want" output/test-newspaper.html || \
+	    { echo "FAIL: newspaper missing '$$want'"; exit 1; }; \
+	done
+	@echo "PASS: newspaper edition renders today and yesterday"
 
 clean:
 	rm -f $(TARGET)

@@ -50,6 +50,22 @@ market data, and Claude Code does the research and writing.
 | `scripts/cloud-setup.sh` | Installs the build dependencies on Ubuntu/Debian |
 | `.github/workflows/daily-briefing.yml` | Build-and-test check on every push (no secrets) |
 
+### Newspaper edition
+
+After the briefing is written, this command files it as a dated edition and
+renders a newspaper-style front page:
+
+```bash
+./stock-briefing --newspaper output/briefing.md
+```
+
+- It saves today's briefing as `editions/YYYY-MM-DD.md`, using the NZ date.
+- It writes `output/newspaper.html`, a front page with today's 10:05
+  edition followed by yesterday's.
+- If yesterday's file is missing, the page says so.
+- Options: `--editions DIR`, `--html FILE`, `--edition-time 10:05` and
+  `--date YYYY-MM-DD` (to rebuild an older day).
+
 ### Editing the watchlist
 
 Use Yahoo Finance symbols so the exchange is unambiguous:
