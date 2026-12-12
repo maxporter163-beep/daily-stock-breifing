@@ -28,7 +28,8 @@ market data, and Claude Code does the research and writing.
         |     3. data-quality notes   4. research brief (the instructions)
         v
   Claude reads the pack, researches with web search and page fetches,
-  and writes the briefing (nothing is pushed to git)
+  and writes the briefing, then the newspaper edition
+        |   (only editions/YYYY-MM-DD.md/.html are committed to main)
         |
         v
   PushNotification -> Claude mobile app;
@@ -62,6 +63,9 @@ renders a newspaper-style front page:
 - It saves today's briefing as `editions/YYYY-MM-DD.md`, using the NZ date.
 - It writes `output/newspaper.html`, a front page with today's 10:05
   edition followed by yesterday's.
+- It archives a copy of the page as `editions/YYYY-MM-DD.html`.
+- The daily run commits both edition files to `main`, so `editions/` holds
+  the archive and each morning's page can show the previous day.
 - If yesterday's file is missing, the page says so.
 - Options: `--editions DIR`, `--html FILE`, `--edition-time 10:05` and
   `--date YYYY-MM-DD` (to rebuild an older day).

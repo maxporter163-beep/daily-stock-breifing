@@ -11,7 +11,8 @@
  * It also has a "newspaper" mode (--newspaper FILE). This takes the
  * briefing Claude wrote, files it as today's dated edition, and renders
  * a newspaper-style HTML front page. The page shows today's 10:05
- * edition with yesterday's edition below it.
+ * edition with yesterday's edition below it. Each day's Markdown and
+ * page are kept in editions/ and committed, so the archive builds up.
  *
  * Progress messages go to stderr so stdout contains only the pack.
  *
@@ -615,6 +616,18 @@ static int run_newspaper(const Options *opts) {
         fprintf(stderr, "Newspaper written to %s\n", opts->html_path);
     else
         fprintf(stderr, "Cannot write %s\n", opts->html_path);
+
+    /* Archive a copy of the page beside the edition: YYYY-MM-DD.html. */
+    char archive_html[1100];
+    snprintf(archive_html, sizeof(archive_html), "%.*s.html",
+             (int)(strlen(today_file) - 3), today_file);
+    if (ok && write_newspaper(archive_html, &today, &yesterday,
+                              opts->edition_time, briefing, yday))
+        fprintf(stderr, "Archived page as %s\n", archive_html);
+    else if (ok) {
+        fprintf(stderr, "Cannot write %s\n", archive_html);
+        ok = 0;
+    }
 
     free(briefing);
     free(yday);

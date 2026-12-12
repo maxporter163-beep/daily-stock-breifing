@@ -60,7 +60,8 @@ test: $(TARGET)
 	   > output/test-briefing.md
 	@./$(TARGET) --newspaper output/test-briefing.md --date 2026-01-02 \
 	   --editions output/test-editions --html output/test-newspaper.html 2>/dev/null
-	@test -f output/test-editions/2026-01-02.md || \
+	@test -f output/test-editions/2026-01-02.md && \
+	 test -f output/test-editions/2026-01-02.html || \
 	   { echo "FAIL: today's edition not filed"; exit 1; }
 	@for want in "Today's edition: Friday  2 January 2026" "Old news." \
 	             "<strong>bold</strong>" "<td>1</td>" "<ul><li>nested"; do \

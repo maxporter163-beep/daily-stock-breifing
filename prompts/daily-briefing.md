@@ -130,13 +130,28 @@ Then build the newspaper edition from it:
 ./stock-briefing --newspaper output/briefing.md
 ```
 
-This files the briefing as `editions/<NZ date>.md` and writes
-`output/newspaper.html`: a newspaper-style front page showing today's
-10:05 edition, with yesterday's edition below it when
-`editions/<yesterday>.md` exists.
+This command does three things:
+- It saves the briefing as `editions/<NZ date>.md`.
+- It writes the newspaper page, with today's 10:05 edition and yesterday's
+  edition below it, to `output/newspaper.html`.
+- It archives a copy of that page as `editions/<NZ date>.html`.
 
-Do not commit or push anything to git. The briefing is delivered through
-the session's final message, not the repository.
+## Step 4b: Archive today's edition in git
+
+Commit **only** the two edition files to `main` so tomorrow's run can show
+today as "yesterday". Do not commit `output/` or any other change.
+
+```bash
+git add editions/<NZ date>.md editions/<NZ date>.html
+git commit -m "Briefing edition <NZ date>"
+git push origin HEAD:main
+```
+
+If the push is rejected because `main` has new commits, run
+`git pull --rebase origin main` and push again, up to 3 tries. Never
+force-push. If pushing to `main` is refused, push the commit to the
+session's own branch instead and mention it in the notification and run
+notes, because yesterday's edition will be missing tomorrow.
 
 ## Step 5: Notify
 
@@ -162,4 +177,5 @@ notes" list:
 - quote coverage (from the pack header);
 - roughly how many searches and page fetches you ran;
 - any stock where recent information could not be found;
+- whether today's edition was committed and pushed to `main`;
 - whether the push notification was sent.
