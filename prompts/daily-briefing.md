@@ -110,6 +110,10 @@ Never present an undated or previous-day price as live. Use the refreshed
 prices as the "Last price" for every upside/downside calculation, and say
 which price was used.
 
+For any symbol whose quote is STALE (for example ETPMAG.AX), fetch its
+Yahoo 3-month history (see step 4c) before writing: if the latest close
+there is recent, use it as that symbol's price and give its date.
+
 ## Step 4: Write the briefing
 
 Follow the format in the research brief. Write it in Markdown, with inline
@@ -153,6 +157,53 @@ force-push. If pushing to `main` is refused, push the commit to the
 session's own branch instead and mention it in the notification and run
 notes, because yesterday's edition will be missing tomorrow.
 
+## Step 4c: Update the colour newspaper page (artifact)
+
+The reader's main view is the colour, chart-led "Daily stock briefing"
+page at https://claude.ai/artifact/QkTCWHrDCvTUQiiKgdhNmn. Update that
+same artifact every run. Never create a new one.
+
+1. Read it with the Artifact tool (`action: "read"`). Then Read every line
+   of the saved HTML file it names, and copy that file into your
+   scratchpad.
+2. Keep all of the CSS, HTML and script logic exactly as they are, and
+   replace only two lines:
+   - **`const H={...};`**: three months of daily closes, as
+     `{"SYMBOL":[["YYYY-MM-DD",close],...]}`. Cover every watchlist symbol
+     plus `^NZ50 ^GSPC ^IXIC NZDUSD=X GC=F SI=F`. Fetch each one with
+     curl from
+     `https://query1.finance.yahoo.com/v8/finance/chart/<SYMBOL>?range=3mo&interval=1d`,
+     URL-encoding `^` and `=`. Date each close by the exchange's local
+     date (timestamp + `meta.gmtoffset`), skip null or zero closes, and
+     keep one row per date (the last one). If a row clearly conflicts with
+     a reported close, use the reported close. When the live quote for a
+     symbol is STALE (for example ETPMAG.AX), its latest close in this
+     history may still be valid: use it, give its date, and use the same
+     price in the Markdown briefing.
+   - **`const B={...};`**: today's content, in the same schema as the
+     existing page:
+     - `meta`, `figs`, `board`;
+     - three `stories`, each with a chart symbol;
+     - `market` multiples and notes;
+     - `upside` rows with `stale` flags;
+     - one `stocks` entry per watchlist stock, with price, day %, 52-week
+       range, news, analysts, watch and takeaway;
+     - five `discovery` entries and the `footer`.
+
+     Use the briefing's NZ date and the same prices and facts as the
+     Markdown briefing. Write it in the page's plain newspaper voice, with
+     inline source links, and invent nothing. Build the JSON with a
+     script (for example Python `json.dumps`) so it is valid, and write
+     closing tags inside strings as `<\/`.
+3. Before publishing, load the page in Playwright at phone width and check
+   for script errors, that 11 stock cards render, and that there is no
+   horizontal scroll.
+4. Publish the edited file to that URL with `url` set.
+
+If publishing fails, still deliver the briefing in the final message, and
+say that the page could not be updated. Steps 4 and 4b (the Markdown
+edition and the git archive) still run as well.
+
 ## Step 5: Notify
 
 Send a push notification to the Claude mobile app with the
@@ -160,6 +211,8 @@ Send a push notification to the Claude mobile app with the
 
 - First line: `Stock briefing ready - <NZ date>`
 - Then the single most important development, in under 150 characters.
+- Then the colour page link:
+  https://claude.ai/artifact/QkTCWHrDCvTUQiiKgdhNmn
 
 If the build failed, the notification should say
 `Stock briefing FAILED - <short reason>`.
@@ -170,7 +223,9 @@ message.
 
 ## Step 6: Final message
 
-End the session by printing the complete briefing as your final message,
+Put the colour page link
+(https://claude.ai/artifact/QkTCWHrDCvTUQiiKgdhNmn) on the first line of
+the final message. Then print the complete briefing as your final message,
 so it can be read directly in the Claude app. After it, add a short "Run
 notes" list:
 
@@ -178,4 +233,5 @@ notes" list:
 - roughly how many searches and page fetches you ran;
 - any stock where recent information could not be found;
 - whether today's edition was committed and pushed to `main`;
+- whether the colour page (artifact) was updated;
 - whether the push notification was sent.
