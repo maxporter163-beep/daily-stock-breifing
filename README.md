@@ -61,13 +61,13 @@ renders a newspaper-style front page:
 ```
 
 - It saves today's briefing as `editions/YYYY-MM-DD.md`, using the NZ date.
-- It writes `output/newspaper.html`, a front page with today's 10:05
+- It writes `output/newspaper.html`, a front page with today's 10:25
   edition followed by yesterday's.
 - It archives a copy of the page as `editions/YYYY-MM-DD.html`.
 - The daily run commits both edition files to `main`, so `editions/` holds
   the archive and each morning's page can show the previous day.
 - If yesterday's file is missing, the page says so.
-- Options: `--editions DIR`, `--html FILE`, `--edition-time 10:05` and
+- Options: `--editions DIR`, `--html FILE`, `--edition-time 10:25` and
   `--date YYYY-MM-DD` (to rebuild an older day).
 
 ### Editing the watchlist
@@ -182,8 +182,8 @@ settings** > **Cloud environment** > settings icon. Then:
 ### 2. The task itself
 
 - **Repository:** this repository.
-- **Schedule:** custom cron `CRON_TZ=Pacific/Auckland 5 10 * * *`. That is
-  10:05 NZ time, just after the NZX opens, and follows daylight saving. Runs set exactly on the hour
+- **Schedule:** custom cron `CRON_TZ=Pacific/Auckland 25 10 * * *`. That is
+  10:25 NZ time, 25 minutes after the NZX opens, and follows daylight saving. Runs set exactly on the hour
   can start a few minutes late. After saving, check that the dialog shows
   Auckland time.
 - **Prompt:**

@@ -10,7 +10,7 @@
  *
  * It also has a "newspaper" mode (--newspaper FILE). This takes the
  * briefing Claude wrote, files it as today's dated edition, and renders
- * a newspaper-style HTML front page. The page shows today's 10:05
+ * a newspaper-style HTML front page. The page shows today's 10:25
  * edition with yesterday's edition below it. Each day's Markdown and
  * page are kept in editions/ and committed, so the archive builds up.
  *
@@ -38,7 +38,7 @@
 #define DEFAULT_MARKET "config/market.txt"
 #define DEFAULT_EDITIONS "editions"
 #define DEFAULT_HTML "output/newspaper.html"
-#define DEFAULT_EDITION_TIME "10:05"
+#define DEFAULT_EDITION_TIME "10:25"
 
 /* Pause between requests so we do not hammer the data provider. */
 #define REQUEST_GAP_MS 250
@@ -52,7 +52,7 @@ typedef struct {
     const char *newspaper_path; /* briefing Markdown; NULL = pack mode */
     const char *editions_dir;   /* archive of dated editions */
     const char *html_path;      /* rendered front page */
-    const char *edition_time;   /* label for the edition, e.g. "10:05" */
+    const char *edition_time;   /* label for the edition, e.g. "10:25" */
     const char *date_override;  /* YYYY-MM-DD, NULL = today in NZ */
 } Options;
 

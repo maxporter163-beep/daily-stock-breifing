@@ -1,7 +1,7 @@
 # Daily stock briefing: instructions for Claude Code
 
 You are running unattended, usually as a Claude Code cloud scheduled task
-at 10:05 Pacific/Auckland, just after the NZX opens at 10:00. Nobody is watching, so do not ask questions:
+at 10:25 Pacific/Auckland, just after the NZX opens at 10:00. Nobody is watching, so do not ask questions:
 make sensible decisions, note them in the briefing, and finish the whole
 procedure. The reader will read your final message on a phone.
 
@@ -89,7 +89,7 @@ found. Search again for any stock that falls short.
 ## Step 3b: Refresh to live NZX opening prices
 
 The reader wants today's live NZX prices, not yesterday's close. The run
-starts at 10:05, so the first pack usually still shows the previous close
+starts at 10:25, so the first pack should already show today's delayed prices, but can still show the previous close
 (Yahoo's NZX data is delayed by about 20 minutes). After the research in
 step 3, just before writing, run the program again:
 
@@ -136,7 +136,7 @@ Then build the newspaper edition from it:
 
 This command does three things:
 - It saves the briefing as `editions/<NZ date>.md`.
-- It writes the newspaper page, with today's 10:05 edition and yesterday's
+- It writes the newspaper page, with today's 10:25 edition and yesterday's
   edition below it, to `output/newspaper.html`.
 - It archives a copy of that page as `editions/<NZ date>.html`.
 
